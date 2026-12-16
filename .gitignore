@@ -1,0 +1,73 @@
+# ============================================================
+#  内大猫协 · 在线撸猫 —— Git 忽略规则
+# ============================================================
+
+# ---------- 打包产物（绝对不能传，共约 4.4GB）----------
+build/
+dist/
+dist2/
+dist3/
+dist4/
+dist_onedir/
+dist_onedir2/
+交付包/
+
+# ---------- 模型备份（v1 旧版，43MB 重复）----------
+cat-site/backend/model_v1_backup.pth
+cat-site/backend/classes_v1_backup.txt
+cat-site/backend/history_v1_backup.json
+cat-site/backend/cv_result_v1_backup.json
+
+# ---------- Python 缓存 ----------
+__pycache__/
+*.py[cod]
+*.pyc
+.pytest_cache/
+*.egg-info/
+.venv/
+venv/
+
+# ---------- 运行时产物 ----------
+start.log
+cat-site.log
+_err.log
+_cv.log
+*.log
+
+# ---------- 临时调试脚本 ----------
+_*.mjs
+_*.js
+_*.log
+_*.npy
+_*.png
+
+# ---------- 浏览器 profile（摄像头授权缓存）----------
+.workbuddy/
+
+# ---------- 系统文件 ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+
+# ---------- IDE ----------
+.vscode/
+.idea/
+*.swp
+
+# ============================================================
+#  以下是需要上传的（不要忽略）
+# ============================================================
+#  !cat-site/backend/model.pth        ← 43MB，模型权重，老师可能要跑
+#  !cat-site/dataset/                 ← 84MB，训练数据
+#  !cat-site/assets/                  ← 31MB，网页资源 + 手势模型
+#  !cat-site/backend/*.py             ← 训练/推理/评估脚本
+#  !cat-site/backend/cv_result.json   ← 交叉验证结果
+#  !cat-site/backend/training_curves.png
+
+# ---------- 原始素材（与 cat-site/dataset/ 内容重复，不传）----------
+# cat/ 里 5 只已知猫与 dataset/ 的图片 MD5 完全相同；
+# 另 7 只落选猫（timi/三花/仙仙/小蝴蝶/老吴/长长/黄油）是原始素材，
+# 已在 README 中说明为何未纳入训练，体积 95MB 不上传。
+cat/
